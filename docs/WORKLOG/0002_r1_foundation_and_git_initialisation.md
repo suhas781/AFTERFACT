@@ -49,7 +49,7 @@ Satisfy the R1 foundation acceptance criteria: Git initialised, backend starts, 
 | 2026-12-20 ~19:58 | Verified live/ready HTTP 200; PostgreSQL 19.0; vector extension available 1.0.0 (not installed). |
 | 2026-12-20 ~19:59 | Host Alembic blocked by Application Control on psycopg DLL; container Alembic upgrade → `20261220_0001`. |
 | 2026-12-20 ~20:05 | Wrote `docs/development-setup.md`; updated INDEX/PROJECT_STATE/DECISIONS/worklog. |
-| 2026-12-20 ~20:10 | Initial Git commit prepared. |
+| 2026-12-20 ~20:10 | Initial Git commit `2e2d7bc` created; `.env` confirmed ignored. |
 
 ## 6. Files created
 

@@ -67,4 +67,4 @@
 
 ## Latest Git commit
 
-- To be filled after initial commit in task 0002.
+- `2e2d7bc` — Initialise AFTERFACT R1 foundation: Git, FastAPI, PostgreSQL 19, Alembic.
