@@ -29,7 +29,7 @@
 - 0004 policy versioning + decision snapshots (**commit `9156e24`**)
 - 0005 dependency-aware change impact (**commit `3af79d1`**)
 - 0006 source ingestion + rule-based extraction (**commit `ff51db7`**; docs `e6b8f89`)
-- 0007 structured LLM extraction + evaluation (**83 tests**; Alembic `20261220_0006`; commit pending in this close-out)
+- 0007 structured LLM extraction + evaluation (**commit `cbae950`**; 83 tests; Alembic `20261220_0006`)
 
 ### Current task
 
@@ -75,5 +75,4 @@
 
 ## Latest Git commit
 
-- HEAD before 0007 close-out: `e6b8f89`
-- Task 0007 feat commit hash: filled immediately after commit.
+- `cbae950` — feat: add structured LLM extraction and evaluation

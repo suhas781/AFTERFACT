@@ -98,7 +98,7 @@ Produce compatible `extraction_candidates` via `llm_structured_supplier_v1`, wit
 ## 9. Commit
 
 - Message: `feat: add structured LLM extraction and evaluation`
-- Hash: recorded in PROJECT_STATE after commit
+- Hash: `cbae950` (`cbae9509aebd6c18faefff0b8811da4a56c29160`)
 
 ## 10. Outstanding limitations
 
