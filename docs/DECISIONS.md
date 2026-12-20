@@ -1,0 +1,182 @@
+# AFTERFACT — technical decisions
+
+Append-only log. Never silently rewrite a previous decision. To change course, add a superseding decision that references the original ID.
+
+---
+
+## DEC-0001 — Documentation governance system
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0001 |
+| Date | 2026-12-20 |
+
+### Context
+
+The workspace contained only the three v1.1 specification files. Controlled development requires a durable record of project state, technical choices and every meaningful Cursor task before application code begins.
+
+### Decision
+
+Establish `docs/` as the engineering documentation system with:
+
+- `docs/INDEX.md` — central navigation
+- `docs/PROJECT_STATE.md` — living progress source of truth
+- `docs/DECISIONS.md` — append-only decision log
+- `docs/WORKLOG/` — sequential four-digit task records
+- `docs/templates/WORKLOG_TEMPLATE.md` — mandatory worklog structure
+
+Mandate that every future meaningful Cursor task creates its own worklog file before implementation changes, and updates INDEX, PROJECT_STATE and (when relevant) DECISIONS as part of definition of done.
+
+### Reasoning
+
+Without sequential worklogs and an explicit project state file, scope creep and unsupported claims are harder to detect. The Blueprint already plans technical docs under `docs/`; governance files sit alongside that plan without replacing Blueprint §20 technical documents.
+
+### Alternatives considered
+
+1. Rely only on Git commits and chat history — rejected: chat is not durable project state; Git is not yet initialised.
+2. Put all history in a single changelog — rejected: concurrent/overlapping tasks become hard to audit; sequential per-task files are clearer.
+3. Defer documentation until after first code — rejected: user mandate and interview integrity require governance first.
+
+### Consequences
+
+- Every meaningful task incurs documentation overhead before and after code changes.
+- Blueprint §20 docs (`architecture.md`, etc.) remain planned for implementation phases; they are not created in this setup task.
+- Source specification files at the repository root are preserved and not rewritten.
+
+---
+
+## DEC-0002 — Install always-apply Cursor rules under `.cursor/rules/`
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0002 |
+| Date | 2026-12-20 |
+
+### Context
+
+`AFTERFACT_Cursor_Rules_v1.1.mdc` exists at the repository root as the starting engineering-policy document. Cursor always-apply project rules must live under `.cursor/rules/` to take effect persistently. The user also required mandatory sequential task documentation rules.
+
+### Decision
+
+Create `.cursor/rules/afterfact.mdc` with `alwaysApply: true`, incorporating the full v1.1 scope, exclusions, temporal/evaluation/security/engineering standards from the root rules file, plus the mandatory documentation workflow. Preserve the root `AFTERFACT_Cursor_Rules_v1.1.mdc` as the unmodified source policy artifact.
+
+### Reasoning
+
+Root-only rules do not satisfy the installation requirement. Duplicating and extending into `.cursor/rules/` keeps the source file intact while making rules active for all future agent sessions.
+
+### Alternatives considered
+
+1. Move/rename the root `.mdc` into `.cursor/rules/` only — rejected: user required not to delete or silently rewrite source files.
+2. Symlink only — rejected: less portable on Windows and unclear for reviewers.
+3. Documentation-only reminder without always-apply rules — rejected: insufficient enforcement.
+
+### Consequences
+
+- Agents must follow locked v1.1 scope and documentation procedure on every task.
+- If root source rules and installed rules diverge later, a superseding decision must record the change; do not silently edit history.
+
+---
+
+## DEC-0003 — Treat Blueprint v1.1 as sole primary technical specification
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0003 |
+| Date | 2026-12-20 |
+
+### Context
+
+Three documents define the project: Blueprint (technical), README (public presentation), Cursor Rules (engineering policy). Implementation must not invent features from attractive adjacent ideas.
+
+### Decision
+
+- Blueprint v1.1 is the primary technical specification for implementation.
+- README v1.1 governs public presentation tone, headline placeholders and disclosed limits.
+- Cursor Rules (installed) enforce day-to-day engineering policy.
+- On conflict between attractiveness and stated acceptance criteria, Blueprint wins; document the conflict before any scope change.
+
+### Reasoning
+
+v1.1 deliberately reduced v1.0 scope for a six-week interview-focused delivery. Multiple “sources of truth” without a hierarchy invite scope expansion.
+
+### Alternatives considered
+
+1. Treat README as co-equal for technical choices — rejected: README is presentation-oriented and intentionally thinner.
+2. Allow opportunistic feature adds when easy — rejected: explicit v1.1 exclusions.
+
+### Consequences
+
+- No SDK, OpenTelemetry, outbox, LangGraph, multi-tenancy, extra screens, foundation-model training, or autonomous consequential actions in v1.1.
+- Spec issues must be logged (worklog + DECISIONS) with a proposed resolution before changing scope.
+
+---
+
+## DEC-0004 — PostgreSQL 19 pgvector image and host port 15432
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0004 |
+| Date | 2026-12-20 |
+
+### Context
+
+R1 foundation requires PostgreSQL 19 with pgvector available for later RAG baselines, without using vectors in the core path. On the development machine, binding host port 5432 failed (access permissions / conflict) and 5433 was already allocated by another Postgres container (`metabase-postgres`).
+
+### Decision
+
+- Pin Compose database image to `pgvector/pgvector:1.0.0-pg19-trixie`.
+- Mount named volume `afterfact_pgdata` at `/var/lib/postgresql` (not `/var/lib/postgresql/data`).
+- Publish Postgres only on `127.0.0.1:15432` → container `5432`.
+- Keep Compose-internal `DATABASE_URL` host as `db:5432`.
+- Do not enable or create `vector` tables in this task.
+
+### Reasoning
+
+Matches the mandated image tag and PG19 data-directory layout. Host port remapping preserves inter-container networking while avoiding local port collisions.
+
+### Alternatives considered
+
+1. Use host `5432` — failed on this machine.
+2. Use host `5433` — already allocated by Metabase Postgres.
+3. Omit host port publish entirely — rejected: host-side tools and docs benefit from a documented loopback port.
+
+### Consequences
+
+- Developers must use `127.0.0.1:15432` when connecting from the host.
+- Documentation and `.env.example` comments must mention the remapped port.
+- Other machines without the conflict may still use 15432 for consistency unless a superseding decision changes it.
+
+---
+
+## DEC-0005 — uv + CPython 3.12 for local tooling; Alembic via API container on Windows
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0005 |
+| Date | 2026-12-20 |
+
+### Context
+
+System Python was 3.11.0; Blueprint prefers 3.12+. `uv` was not installed initially. Host Alembic failed with Application Control blocking `psycopg_binary` DLL loads.
+
+### Decision
+
+- Use `uv` to install CPython 3.12.16, create `.venv`, install the project with `uv pip install -e ".[dev]"`, and maintain `uv.lock`.
+- Run Alembic migrations inside the API container (`docker compose exec api alembic …`) as the supported Windows path when host psycopg is blocked.
+- Keep FastAPI Docker image on `python:3.12-slim-bookworm`.
+
+### Reasoning
+
+Satisfies requires-python >=3.12 without system Python upgrades. Container-side Alembic uses a Linux binary not subject to the observed Windows Application Control block.
+
+### Alternatives considered
+
+1. Stay on system Python 3.11 — weaker alignment with Blueprint.
+2. Force host-only Alembic — blocked by policy on this machine.
+3. Switch to asyncpg / pure-Python driver solely to dodge the block — unnecessary complexity for foundation.
+
+### Consequences
+
+- Contributors need `uv` (or an equivalent 3.12 venv) for host tests/lint.
+- Windows Application Control environments should prefer container Alembic.
+- `opentelemetry-api` appears as a transitive dependency of current FastAPI; AFTERFACT must not add an OpenTelemetry observability stack or instrument the app for that purpose in v1.1.

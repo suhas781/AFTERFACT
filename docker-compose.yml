@@ -1,0 +1,56 @@
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg19-trixie
+    container_name: afterfact-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-afterfact}
+      POSTGRES_USER: ${POSTGRES_USER:-afterfact}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-replace_with_local_password}
+    ports:
+      # Host 15432: 5432/5433 already occupied on this machine. Container still listens on 5432.
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - afterfact_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-afterfact} -d ${POSTGRES_DB:-afterfact}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: afterfact-api
+    env_file:
+      - .env
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      APP_HOST: ${APP_HOST:-0.0.0.0}
+      APP_PORT: ${APP_PORT:-8000}
+      POSTGRES_DB: ${POSTGRES_DB:-afterfact}
+      POSTGRES_USER: ${POSTGRES_USER:-afterfact}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-replace_with_local_password}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://afterfact:replace_with_local_password@db:5432/afterfact}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live')\"",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  afterfact_pgdata:
+    name: afterfact_pgdata

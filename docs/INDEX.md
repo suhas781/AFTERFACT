@@ -1,0 +1,47 @@
+# AFTERFACT documentation index
+
+Central navigation for project specifications, status, decisions and work history.
+
+**Last updated:** 2026-12-20 20:10 IST (Asia/Kolkata)
+
+## Primary specifications
+
+| Document | Role | Path |
+|---|---|---|
+| Blueprint v1.1 | Primary technical specification | [AFTERFACT_Blueprint_v1.1.md](../AFTERFACT_Blueprint_v1.1.md) |
+| README v1.1 | Public presentation specification | [AFTERFACT_README_v1.1.md](../AFTERFACT_README_v1.1.md) |
+| Cursor Rules v1.1 (source) | Starting engineering-policy document | [AFTERFACT_Cursor_Rules_v1.1.mdc](../AFTERFACT_Cursor_Rules_v1.1.mdc) |
+| Active Cursor rules | Always-apply project rules (installed) | [.cursor/rules/afterfact.mdc](../.cursor/rules/afterfact.mdc) |
+
+## Project status and decisions
+
+| Document | Purpose | Path |
+|---|---|---|
+| Project state | Current source of truth for progress | [PROJECT_STATE.md](PROJECT_STATE.md) |
+| Technical decisions | Append-only decision log | [DECISIONS.md](DECISIONS.md) |
+
+## Worklog
+
+| Document | Purpose | Path |
+|---|---|---|
+| Worklog index | Chronological master index of Cursor tasks | [WORKLOG/INDEX.md](WORKLOG/INDEX.md) |
+| Worklog template | Required structure for each task record | [templates/WORKLOG_TEMPLATE.md](templates/WORKLOG_TEMPLATE.md) |
+
+## Development
+
+| Document | Purpose | Path |
+|---|---|---|
+| Development setup | Windows 11 PowerShell local run instructions | [development-setup.md](development-setup.md) |
+
+## Planned documentation (not yet created)
+
+Per Blueprint §20, these technical docs are expected during implementation:
+
+- `docs/architecture.md`
+- `docs/temporal-semantics.md`
+- `docs/benchmark-methodology.md`
+- `docs/security.md`
+- `docs/demo-script.md`
+- `docs/assets/afterfact-demo.gif` (README demo capture)
+
+Update this index when new documentation categories are added.

@@ -1,0 +1,14 @@
+# AFTERFACT worklog index
+
+Chronological master index of meaningful Cursor Agent tasks.
+
+- IDs are strictly sequential four-digit numbers (`0001`, `0002`, …).
+- Newest entries appear last.
+- Do not reuse IDs.
+- Do not delete historical entries.
+- Each task has its own Markdown file; never append a new task into a previous file.
+
+| ID | Date | Task | Status | Summary | Document |
+|---|---|---|---|---|---|
+| 0001 | 2026-12-20 | Workspace audit and documentation setup | COMPLETE | Audited empty workspace; established docs governance; installed `.cursor/rules/afterfact.mdc`; no application code written | [0001_workspace_audit_and_documentation_setup.md](0001_workspace_audit_and_documentation_setup.md) |
+| 0002 | 2026-12-20 | R1 foundation and Git initialisation | COMPLETE | Git + FastAPI skeleton + PG19/pgvector Compose + Alembic baseline + health endpoints; pytest 6 passed; host port 15432 | [0002_r1_foundation_and_git_initialisation.md](0002_r1_foundation_and_git_initialisation.md) |
