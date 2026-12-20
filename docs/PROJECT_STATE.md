@@ -67,5 +67,5 @@
 
 ## Latest Git commit
 
-- `97ba839` (HEAD) — Record initial commit hash in project state and worklog 0002.
-- Parent foundation commit: `2e2d7bc` — Initialise AFTERFACT R1 foundation: Git, FastAPI, PostgreSQL 19, Alembic.
+- Foundation commit: `2e2d7bc` — Initialise AFTERFACT R1 foundation: Git, FastAPI, PostgreSQL 19, Alembic.
+- Follow-up docs commits: `97ba839`, then `c8d5137` (verify with `git log -1`).
