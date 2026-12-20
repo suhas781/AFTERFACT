@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  --af-bg: #0b1220;
+  --af-panel: #121a2b;
+  --af-panel-2: #182238;
+  --af-border: #243149;
+  --af-text: #e8eef9;
+  --af-muted: #93a0b8;
+  --af-teal: #2dd4bf;
+  --af-amber: #fbbf24;
+  --af-red: #f87171;
+  --af-green: #34d399;
+  --af-navy: #0f172a;
+  font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  background: radial-gradient(1200px 600px at 10% -10%, #132038 0%, var(--af-bg) 55%);
+  color: var(--af-text);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

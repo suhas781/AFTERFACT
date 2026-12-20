@@ -396,3 +396,37 @@ Blueprint mandates one hosted provider and forbids tool-using agents. Server-sid
 ### Field naming (not a rename)
 
 Extraction field key `independent_verification` (PDF label / LLM schema / eval fixtures) maps intentionally to claim predicate `bank_reference_independent_verification`, matching Task 0006 `PREDICATE_MAP`. Historical candidates and assertions keep the long predicate; do not rewrite migrations or stored rows.
+
+---
+
+## DEC-0012 — Three-screen React UI + read-only timeline API
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0012 |
+| Date | 2026-12-20 |
+
+### Context
+
+Task 0008 requires Evidence Timeline, Decision Inspector and Impact Inbox against real FastAPI contracts. No dedicated timeline list endpoint existed.
+
+### Decision
+
+- Place the UI in `apps/web` (Vite + React + TypeScript + Tailwind).
+- Add read-only `GET /api/v1/timeline` aggregating existing tables.
+- Enable CORS via `CORS_ORIGINS` for the Vite/nginx origin.
+- Compose service `web` serves the static build; local `npm run dev` remains supported.
+
+### Reasoning
+
+Blueprint lists a timeline API; aggregating server-side keeps temporal semantics consistent and avoids N+1 browser fan-out. Exactly three primary screens — no extra consoles.
+
+### Alternatives considered
+
+1. Client-only aggregation from many endpoints — rejected (incomplete list APIs; temporal risk).
+2. Extra screens / design-system kits — rejected (scope).
+
+### Consequences
+
+- Timeline is best-effort over current tables; pagination refinements may follow.
+- Frontend never mutates decision snapshots; impact actions use existing event POST.

@@ -1,6 +1,6 @@
 # AFTERFACT — project state
 
-**Last updated:** 2026-12-20 21:55 IST (Asia/Kolkata)
+**Last updated:** 2026-12-20 22:05 IST (Asia/Kolkata)
 
 ## Identity
 
@@ -15,29 +15,24 @@
 
 | Field | Value |
 |---|---|
-| Phase | R2 — structured LLM extraction + span verification complete |
+| Phase | R2 — three-screen React investigation UI complete |
 | Current release gate | R2 |
-| Overall completion | Temporal evidence, policies/decisions, impact, PDF ingest/rules, OpenAI structured extract; no RAG/frontend/ATIB-100 |
+| Overall completion | Backend temporal/decision/impact/ingest/LLM extract + `apps/web` three screens; no RAG/ATIB-100 |
 
 ## Progress
 
 ### Completed tasks
 
-- 0001 governance
-- 0002 foundation
-- 0003 bitemporal evidence + source registry (**commit `06811a1`**)
-- 0004 policy versioning + decision snapshots (**commit `9156e24`**)
-- 0005 dependency-aware change impact (**commit `3af79d1`**)
-- 0006 source ingestion + rule-based extraction (**commit `ff51db7`**; docs `e6b8f89`)
-- 0007 structured LLM extraction + evaluation (**commit `cbae950`**; 83 tests; Alembic `20261220_0006`)
+- 0001–0007 as previously recorded (`cbae950` / docs `8ff3af3` for 0007)
+- 0008 three-screen React application (`apps/web/`; timeline API; Vitest 8 passed; backend 85 passed)
 
 ### Current task
 
-- None — worklog 0007 complete after verification commit.
+- None — worklog 0008 complete after commit.
 
-### Next task (recommended 0008)
+### Next task (recommended 0009)
 
-- Three-screen React/TypeScript UI shell (Evidence timeline, Decision inspector, Impact inbox) — still no RAG/ATIB-100 unless scoped.
+- Demo data seeding / vertical-slice polish for Week 1–2 checkpoint, **or** RAG baselines — still no ATIB-100 until Week 5 scope.
 
 ## Known blockers
 
@@ -47,32 +42,23 @@
 
 ## Known technical risks
 
-- Host DB port `15432`; Compose API URL must use `db` (DEC-0004/0007).
-- Blob/DB crash window may leave orphan files under `/data/sources`.
-- `transaction_timestamp()` ≠ commit time.
-- Only `bank_change_v1` is replay-supported.
+- Host DB port `15432`; Compose API URL must use `db`.
+- Timeline aggregation is read-only over current tables; large datasets may need pagination later.
 - Exact future LLM response replay is not guaranteed.
 - Six-week / 10 Jan 2027 kill criterion.
-
-## Field naming note
-
-`independent_verification` (extraction field) → `bank_reference_independent_verification` (claim predicate). Intentional Task 0006 alias; unchanged for 0007.
 
 ## Latest validation results
 
 | Check | Result |
 |---|---|
-| Task 0006 commits | `ff51db7` / docs `e6b8f89` |
-| Alembic | `20261220_0006 (head)` |
-| Container pytest | **83 passed** |
-| Ruff check | clean |
-| Ruff format (0007 paths) | clean |
+| Backend container pytest | **85 passed** |
+| Frontend Vitest | **8 passed** |
+| Frontend `npm run build` | OK |
+| Playwright e2e | Available via `npm run test:e2e` (separate from Vitest) |
+| Timeline API | `GET /api/v1/timeline` OK |
 | Health live/ready | OK |
-| Live OpenAI eval | **NOT_RUN** |
-| Mock extraction eval | rule exact 0.90; GT-aligned mock LLM 0.975 |
-| Mock PI contracts | 15/15 |
-| Provider / model | OpenAI / `gpt-4o-mini` (configurable) |
+| Ruff (0008 backend paths) | clean |
 
 ## Latest Git commit
 
-- `cbae950` — feat: add structured LLM extraction and evaluation
+- Filled after Task 0008 commit.

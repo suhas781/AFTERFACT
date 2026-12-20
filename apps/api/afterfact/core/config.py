@@ -44,6 +44,12 @@ class Settings(BaseSettings):
     llm_max_input_chars: int = Field(default=200_000, alias="LLM_MAX_INPUT_CHARS")
     llm_timeout_seconds: float = Field(default=60.0, alias="LLM_TIMEOUT_SECONDS")
 
+    # Comma-separated browser origins for the React app (local Vite default included).
+    cors_origins: str = Field(
+        default="http://127.0.0.1:5173,http://localhost:5173",
+        alias="CORS_ORIGINS",
+    )
+
     @field_validator("app_port")
     @classmethod
     def validate_port(cls, value: int) -> int:
