@@ -17,7 +17,7 @@ COPY migrations ./migrations
 COPY alembic.ini ./alembic.ini
 
 RUN pip install --upgrade pip \
-    && pip install .
+    && pip install ".[dev]"
 
 EXPOSE 8000
 

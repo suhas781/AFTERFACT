@@ -15,57 +15,53 @@
 
 | Field | Value |
 |---|---|
-| Phase | R1 foundation — backend environment ready |
-| Current release gate | R1 (Week 1: foundation) |
-| Overall completion | Governance + runnable FastAPI/PostgreSQL foundation; no domain features yet |
+| Phase | R1 — source registry + bitemporal claim schema complete |
+| Current release gate | R1 (Week 1–2 foundation / temporal evidence) |
+| Overall completion | Runnable API + PG19 + temporal evidence tables/API; no LLM/RAG/decisions yet |
 
 ## Progress
 
 ### Completed tasks
 
-- Workspace audit and documentation governance (worklog 0001).
-- Git initialised on `main`; `.gitignore` added.
-- FastAPI application skeleton with typed settings, SQLAlchemy session, `/health/live`, `/health/ready`.
-- Docker Compose with PostgreSQL 19 + pgvector image; API service; named volume at `/var/lib/postgresql`.
-- Alembic baseline migration `20261220_0001` applied successfully (via API container).
-- pytest (6 passed) and ruff check/format recorded.
-- `docs/development-setup.md` written.
+- Workspace governance (0001).
+- Git, FastAPI skeleton, Compose PG19, Alembic baseline, health endpoints (0002).
+- Source registry + bitemporal claim schema, as-of queries, supersession service, docs (0003).
 
 ### Current task
 
-- None — worklog 0002 complete pending final commit documentation.
+- None — worklog 0003 complete.
 
 ### Next task
 
-- R1 temporal evidence foundation: source registry tables/migrations, immutable source versions, SHA-256 storage keys, and claim-assertion / claim-event schema (still no LLM extraction or RAG).
+- R1 claim ingestion path and/or policy/decision snapshot scaffolding (still no LLM extraction or RAG), or source blob storage + PDF text parse when ready — prefer the next Blueprint Week 1–2 temporal evidence vertical slice without expanding UI.
 
 ## Known blockers
 
-- Host-side `psycopg` binary blocked by Windows Application Control when running Alembic on the host; use `docker compose exec api alembic …` instead.
-- Public README clone/demo URLs remain placeholders.
+- Host-side `psycopg` binary may be blocked by Windows Application Control; prefer container Alembic/pytest for DB work.
+- Public README URLs remain placeholders.
 
 ## Known technical risks
 
-- Host ports 5432/5433 occupied on this machine; Compose publishes Postgres on `127.0.0.1:15432` (DEC-0004).
-- PostgreSQL recorded-time history remains application-managed.
-- Exact LLM response replay is not guaranteed.
-- Six-week scope pressure / 10 Jan 2027 kill criterion.
-- Benchmark X%/Y% placeholders must not be fabricated.
+- Host Postgres ports remapped to `127.0.0.1:15432` (DEC-0004).
+- Compose API `DATABASE_URL` must stay on hostname `db` (DEC-0007).
+- `transaction_timestamp()` is transaction start, not commit time.
+- Six-week scope / 10 Jan 2027 kill criterion.
+- Do not fabricate benchmark percentages.
 
 ## Latest validation results
 
 | Check | Result |
 |---|---|
-| `pytest` | 6 passed (1 Starlette/httpx deprecation warning) |
-| `ruff check .` | All checks passed |
-| `ruff format --check .` | 22 files already formatted |
-| `docker compose config` | Valid |
-| `GET /health/live` | HTTP 200 `{"status":"ok"}` |
-| `GET /health/ready` | HTTP 200 `{"status":"ready"}` |
-| DB image | `pgvector/pgvector:1.0.0-pg19-trixie` → PostgreSQL 19.0; vector extension available 1.0.0 (not installed/used) |
-| Alembic | `20261220_0001 (head)` present in `alembic_version` |
+| Alembic (dev DB) | `20261220_0002 (head)` |
+| Tables | `source_documents`, `source_versions`, `claim_assertions`, `claim_assertion_events` |
+| `btree_gist` | Installed |
+| Triggers | immutable versions/events; controlled assertion recorded close |
+| Isolated downgrade/upgrade on `afterfact_test` | `0002→0001→0002` verified |
+| Container pytest | **28 passed** |
+| Host pytest (`test_health`) | **6 passed** |
+| `ruff check` / `ruff format --check` | Passed |
+| `/health/live` / `/health/ready` | 200 / ready |
 
 ## Latest Git commit
 
-- Foundation commit: `2e2d7bc` — Initialise AFTERFACT R1 foundation: Git, FastAPI, PostgreSQL 19, Alembic.
-- Follow-up docs commits: `97ba839`, then `c8d5137` (verify with `git log -1`).
+- Verify with `git log -1` (task 0003 changes may be uncommitted until requested).

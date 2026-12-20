@@ -80,7 +80,21 @@ docker compose exec api alembic upgrade head
 docker compose exec api alembic current
 ```
 
-Expected current revision: `20261220_0001 (head)`.
+Expected current revision: `20261220_0002 (head)` (after task 0003 temporal schema).
+
+### Integration tests (isolated database)
+
+```powershell
+docker compose exec db psql -U afterfact -d afterfact -tc "SELECT 1 FROM pg_database WHERE datname='afterfact_test'" `
+  | ForEach-Object { if (-not $_.Trim()) { docker compose exec db psql -U afterfact -d afterfact -c "CREATE DATABASE afterfact_test" } }
+
+docker compose exec `
+  -e DATABASE_URL=postgresql+psycopg://afterfact:replace_with_local_password@db:5432/afterfact_test `
+  -e AFTERFACT_TEST_DATABASE_URL=postgresql+psycopg://afterfact:replace_with_local_password@db:5432/afterfact_test `
+  -w /app api pytest -v apps/api/tests
+```
+
+Do not truncate or drop the primary `afterfact` database for ordinary test cleanup.
 
 Host-side Alembic against the published port (if your machine allows the psycopg binary):
 

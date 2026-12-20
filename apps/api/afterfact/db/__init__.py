@@ -1,1 +1,15 @@
-"""Database engine and session helpers."""
+"""Database engine, session helpers, and ORM models."""
+
+from afterfact.db.models import (
+    ClaimAssertion,
+    ClaimAssertionEvent,
+    SourceDocument,
+    SourceVersion,
+)
+
+__all__ = [
+    "ClaimAssertion",
+    "ClaimAssertionEvent",
+    "SourceDocument",
+    "SourceVersion",
+]

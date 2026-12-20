@@ -2,7 +2,8 @@
 
 Central navigation for project specifications, status, decisions and work history.
 
-**Last updated:** 2026-12-20 20:10 IST (Asia/Kolkata)
+**Last updated:** 2026-12-20 20:10 IST (Asia/Kolkata)  
+*(temporal data model added in task 0003)*
 
 ## Primary specifications
 
@@ -32,6 +33,7 @@ Central navigation for project specifications, status, decisions and work histor
 | Document | Purpose | Path |
 |---|---|---|
 | Development setup | Windows 11 PowerShell local run instructions | [development-setup.md](development-setup.md) |
+| Temporal data model | Source registry + bitemporal claim semantics | [TEMPORAL_DATA_MODEL.md](TEMPORAL_DATA_MODEL.md) |
 
 ## Planned documentation (not yet created)
 

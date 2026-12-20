@@ -180,3 +180,76 @@ Satisfies requires-python >=3.12 without system Python upgrades. Container-side 
 - Contributors need `uv` (or an equivalent 3.12 venv) for host tests/lint.
 - Windows Application Control environments should prefer container Alembic.
 - `opentelemetry-api` appears as a transitive dependency of current FastAPI; AFTERFACT must not add an OpenTelemetry observability stack or instrument the app for that purpose in v1.1.
+
+---
+
+## DEC-0006 — Assertion-series bitemporal model with recorded_during ranges
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0006 |
+| Date | 2026-12-20 |
+
+### Context
+
+Blueprint §9 sketched claim assertions with `valid_period` plus `recorded_at` and separate `claim_events`. Task 0003 requires assertion series versioning, closed-open `recorded_during` intervals, and coexistence of conflicting sources.
+
+### Decision
+
+Implement tables `source_documents`, `source_versions`, `claim_assertions`, `claim_assertion_events` in Alembic `20261220_0002` with:
+
+- `valid_during` and `recorded_during` as `tstzrange` `[lower, upper)`.
+- `assertion_series_id` + `version_number` uniqueness.
+- `btree_gist` exclusion preventing overlapping `recorded_during` within one series only.
+- Triggers: immutable `source_versions` and events; assertions allow only a one-time close of unbounded `recorded_during`.
+- Field names `subject_key` / `predicate` / `object_value` / `source_locator` as specified for this revision.
+- As-of visibility via range containment `@>` on both axes (not `recorded_at <= known_as_of` alone).
+
+Document the mapping in `docs/TEMPORAL_DATA_MODEL.md`.
+
+### Reasoning
+
+Series-scoped recorded intervals make late corrections invisible to earlier knowledge-time queries without mutating content. Cross-source conflicts remain representable because exclusion is series-local.
+
+### Alternatives considered
+
+1. Follow Blueprint column names exactly without series versioning — rejected for this task’s mandatory supersession semantics.
+2. Global exclusion on subject+predicate — rejected; would treat source conflicts as errors.
+3. Mutable status column as truth — rejected; append-only events required.
+
+### Consequences
+
+- Later Blueprint-oriented code should treat this schema as the implemented R1 evidence model unless superseded.
+- Event types and origins are constrained enumerations in CHECK constraints.
+- `xlsx` appears as a `source_type` token; Excel ingestion remains out of scope.
+
+---
+
+## DEC-0007 — Compose DATABASE_URL must not inherit host overrides
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0007 |
+| Date | 2026-12-20 |
+
+### Context
+
+Host shells sometimes export `DATABASE_URL=…127.0.0.1:15432…` for local tools. Docker Compose interpolated that value into the API container, breaking readiness and Alembic (`connection refused` to 127.0.0.1 inside the container).
+
+### Decision
+
+Set the API service `DATABASE_URL` explicitly to `postgresql+psycopg://…@db:5432/…` using Compose credential variables, without `${DATABASE_URL}` interpolation from the host.
+
+### Reasoning
+
+Container networking must always use Docker DNS hostname `db`.
+
+### Alternatives considered
+
+1. Document “unset DATABASE_URL before compose” only — fragile.
+2. Separate `HOST_DATABASE_URL` / `COMPOSE_DATABASE_URL` files — unnecessary for v1.1.
+
+### Consequences
+
+- Host-side tools must set their own `DATABASE_URL`/`AFTERFACT_TEST_DATABASE_URL` when needed.
+- `.env` may still list a Compose-oriented URL for documentation; the Compose `environment` block is authoritative for the API container.

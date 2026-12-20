@@ -33,7 +33,9 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-afterfact}
       POSTGRES_USER: ${POSTGRES_USER:-afterfact}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-replace_with_local_password}
-      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://afterfact:replace_with_local_password@db:5432/afterfact}
+      # Always use Docker DNS hostname `db`. Do not interpolate host DATABASE_URL
+      # (a host-local 127.0.0.1 URL would break connectivity inside the API container).
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-afterfact}:${POSTGRES_PASSWORD:-replace_with_local_password}@db:5432/${POSTGRES_DB:-afterfact}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

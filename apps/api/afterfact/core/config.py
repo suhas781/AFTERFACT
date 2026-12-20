@@ -24,7 +24,9 @@ class Settings(BaseSettings):
     postgres_password: str = Field(default="replace_with_local_password", alias="POSTGRES_PASSWORD")
 
     database_url: PostgresDsn = Field(
-        default="postgresql+psycopg://afterfact:replace_with_local_password@127.0.0.1:5432/afterfact",
+        default=(
+            "postgresql+psycopg://afterfact:replace_with_local_password@127.0.0.1:15432/afterfact"
+        ),
         alias="DATABASE_URL",
     )
 

@@ -4,6 +4,7 @@ from fastapi import FastAPI
 
 from afterfact import __version__
 from afterfact.api.health import router as health_router
+from afterfact.api.sources import router as sources_router
 
 
 def create_app() -> FastAPI:
@@ -14,6 +15,7 @@ def create_app() -> FastAPI:
         description="Temporal evidence and decision-integrity system (v1.1 foundation).",
     )
     app.include_router(health_router)
+    app.include_router(sources_router)
     return app
 
 
