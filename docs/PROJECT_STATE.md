@@ -1,6 +1,6 @@
 # AFTERFACT — project state
 
-**Last updated:** 2026-12-20 20:55 IST (Asia/Kolkata)
+**Last updated:** 2026-12-20 21:45 IST (Asia/Kolkata)
 
 ## Identity
 
@@ -15,26 +15,27 @@
 
 | Field | Value |
 |---|---|
-| Phase | R1 — policies + immutable decision snapshots complete |
-| Current release gate | R1 |
-| Overall completion | Temporal evidence + policy/decision persistence; no LLM/RAG/impact UI yet |
+| Phase | R2 — dependency-aware change impact engine (backend) complete |
+| Current release gate | R2 (impact analysis) |
+| Overall completion | Temporal evidence + policies/decisions + typed impact analysis; no LLM/RAG/frontend |
 
 ## Progress
 
 ### Completed tasks
 
 - 0001 governance
-- 0002 foundation (commit `2e2d7bc` lineage)
+- 0002 foundation
 - 0003 bitemporal evidence + source registry (**commit `06811a1`**)
-- 0004 policy versioning + decision snapshots (verified; commit pending unless requested)
+- 0004 policy versioning + decision snapshots (**commit `9156e24`**)
+- 0005 dependency-aware change impact engine (verified; commit pending unless requested)
 
 ### Current task
 
-- None — worklog 0004 complete pending optional commit.
+- None — worklog 0005 complete pending optional commit.
 
-### Next task (recommended 0005)
+### Next task (recommended 0006)
 
-- Dependency graph + change-impact analysis / impact inbox backend, **or** source blob storage + PDF text parse — still no LLM/RAG/frontend unless scoped.
+- Source blob storage + PDF text extraction, **or** impact-case inbox / review API polish — still no LLM/RAG/frontend unless scoped.
 
 ## Known blockers
 
@@ -46,19 +47,20 @@
 - Host DB port `15432`; Compose API URL must use `db` (DEC-0004/0007).
 - `transaction_timestamp()` ≠ commit time.
 - Only `bank_change_v1` is replay-supported.
+- Impact engine supports only documented evidence/policy paths (not general graph reasoning).
 - Six-week / 10 Jan 2027 kill criterion.
 
 ## Latest validation results
 
 | Check | Result |
 |---|---|
-| Task 0003 commit | `06811a1` |
-| Alembic | `20261220_0003 (head)` |
-| Container pytest | **41 passed** |
-| Health | live/ready OK |
-| Ruff | clean (run at completion) |
+| Task 0004 commit | `9156e24` |
+| Alembic | `20261220_0004 (head)` |
+| Container pytest | **56 passed** |
+| Impact analysis elapsed_ms (sample correction) | **~31 ms** |
+| Ruff | clean |
 
 ## Latest Git commit
 
-- `06811a1` — feat: add bitemporal evidence and source registry  
-- Task 0004 working tree may still be uncommitted.
+- `9156e24` — feat: add versioned policies and immutable decision snapshots  
+- Task 0005 working tree may still be uncommitted.

@@ -114,6 +114,8 @@ def db_session(db_engine: Engine) -> Generator[Session, None, None]:
                 text(
                     """
                     TRUNCATE TABLE
+                        impact_case_events,
+                        impact_cases,
                         decision_evidence,
                         decision_snapshots,
                         decision_records,

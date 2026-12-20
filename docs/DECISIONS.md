@@ -288,3 +288,38 @@ Interview-ready proof packages need pinned evidence and policy hashes. Server-si
 
 - Replay supports only registered engine versions; others return `unsupported_replay`.
 - Later claims/policies cannot rewrite stored snapshots.
+
+---
+
+## DEC-0009 — Dependency edges view and immutable impact cases
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0009 |
+| Date | 2026-12-20 |
+
+### Context
+
+Task 0005 requires dependency-aware change impact without inventing a second relationship store or LLM classification.
+
+### Decision
+
+- Expose typed edges via read-only `dependency_edges` VIEW over existing FKs and `decision_evidence`.
+- Persist impact findings in append-only `impact_cases` / `impact_case_events` with deterministic classifications and `dedupe_fingerprint`.
+- Gate impact by valid-time and recorded/known-time; never rewrite historical decisions or snapshots.
+
+### Reasoning
+
+FK-backed edges remain the single source of truth. Impact cases are review artefacts, not new business decisions.
+
+### Alternatives considered
+
+1. Materialized graph / edge table — rejected (competing truth).
+2. LLM classification — disallowed.
+3. Auto-invalidate decisions on any related subject change — rejected (false invalidation).
+
+### Consequences
+
+- Only supported paths are evidence and policy links documented in `DEPENDENCY_MODEL.md`.
+- `unaffected` results are counted but not persisted.
+- Conflict triggers suggest review; they do not auto-invalidate.

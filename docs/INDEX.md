@@ -2,8 +2,8 @@
 
 Central navigation for project specifications, status, decisions and work history.
 
-**Last updated:** 2026-12-20 20:10 IST (Asia/Kolkata)  
-*(temporal data model added in task 0003)*
+**Last updated:** 2026-12-20 21:30 IST (Asia/Kolkata)  
+*(dependency / impact analysis docs added in task 0005)*
 
 ## Primary specifications
 
@@ -35,6 +35,8 @@ Central navigation for project specifications, status, decisions and work histor
 | Development setup | Windows 11 PowerShell local run instructions | [development-setup.md](development-setup.md) |
 | Temporal data model | Source registry + bitemporal claim semantics | [TEMPORAL_DATA_MODEL.md](TEMPORAL_DATA_MODEL.md) |
 | Decision snapshot model | Policies, snapshots, reconstruction, replay | [DECISION_SNAPSHOT_MODEL.md](DECISION_SNAPSHOT_MODEL.md) |
+| Dependency model | Typed edges from FKs / evidence (R2 impact) | [DEPENDENCY_MODEL.md](DEPENDENCY_MODEL.md) |
+| Impact analysis | Triggers, classifications, case lifecycle, APIs | [IMPACT_ANALYSIS.md](IMPACT_ANALYSIS.md) |
 
 ## Planned documentation (not yet created)
 

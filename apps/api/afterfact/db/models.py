@@ -275,3 +275,69 @@ class DecisionEvidence(Base):
     )
 
     decision_record: Mapped[DecisionRecord] = relationship(back_populates="evidence_links")
+
+
+class ImpactCase(Base):
+    __tablename__ = "impact_cases"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    decision_record_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("decision_records.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    trigger_type: Mapped[str] = mapped_column(Text, nullable=False, index=True)
+    trigger_assertion_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("claim_assertions.id", ondelete="RESTRICT"),
+        nullable=True,
+        index=True,
+    )
+    trigger_policy_version_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("policy_versions.id", ondelete="RESTRICT"),
+        nullable=True,
+        index=True,
+    )
+    classification: Mapped[str] = mapped_column(Text, nullable=False, index=True)
+    reason_codes: Mapped[list[Any]] = mapped_column(
+        JSONB, nullable=False, server_default=text("'[]'::jsonb")
+    )
+    dependency_path: Mapped[list[Any]] = mapped_column(
+        JSONB, nullable=False, server_default=text("'[]'::jsonb")
+    )
+    original_decision_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    dedupe_fingerprint: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+
+    events: Mapped[list[ImpactCaseEvent]] = relationship(back_populates="impact_case")
+
+
+class ImpactCaseEvent(Base):
+    __tablename__ = "impact_case_events"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    impact_case_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("impact_cases.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    event_type: Mapped[str] = mapped_column(Text, nullable=False)
+    actor_type: Mapped[str] = mapped_column(Text, nullable=False)
+    actor_reference: Mapped[str | None] = mapped_column(Text, nullable=True)
+    event_payload: Mapped[dict[str, Any]] = mapped_column(
+        JSONB, nullable=False, server_default=text("'{}'::jsonb")
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+
+    impact_case: Mapped[ImpactCase] = relationship(back_populates="events")
