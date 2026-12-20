@@ -3,6 +3,11 @@
 from afterfact.db.models import (
     ClaimAssertion,
     ClaimAssertionEvent,
+    DecisionEvidence,
+    DecisionRecord,
+    DecisionSnapshot,
+    PolicyDocument,
+    PolicyVersion,
     SourceDocument,
     SourceVersion,
 )
@@ -10,6 +15,11 @@ from afterfact.db.models import (
 __all__ = [
     "ClaimAssertion",
     "ClaimAssertionEvent",
+    "DecisionEvidence",
+    "DecisionRecord",
+    "DecisionSnapshot",
+    "PolicyDocument",
+    "PolicyVersion",
     "SourceDocument",
     "SourceVersion",
 ]

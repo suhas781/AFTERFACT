@@ -1,6 +1,6 @@
 # AFTERFACT — project state
 
-**Last updated:** 2026-12-20 20:10 IST (Asia/Kolkata)
+**Last updated:** 2026-12-20 20:55 IST (Asia/Kolkata)
 
 ## Identity
 
@@ -15,53 +15,50 @@
 
 | Field | Value |
 |---|---|
-| Phase | R1 — source registry + bitemporal claim schema complete |
-| Current release gate | R1 (Week 1–2 foundation / temporal evidence) |
-| Overall completion | Runnable API + PG19 + temporal evidence tables/API; no LLM/RAG/decisions yet |
+| Phase | R1 — policies + immutable decision snapshots complete |
+| Current release gate | R1 |
+| Overall completion | Temporal evidence + policy/decision persistence; no LLM/RAG/impact UI yet |
 
 ## Progress
 
 ### Completed tasks
 
-- Workspace governance (0001).
-- Git, FastAPI skeleton, Compose PG19, Alembic baseline, health endpoints (0002).
-- Source registry + bitemporal claim schema, as-of queries, supersession service, docs (0003).
+- 0001 governance
+- 0002 foundation (commit `2e2d7bc` lineage)
+- 0003 bitemporal evidence + source registry (**commit `06811a1`**)
+- 0004 policy versioning + decision snapshots (verified; commit pending unless requested)
 
 ### Current task
 
-- None — worklog 0003 complete.
+- None — worklog 0004 complete pending optional commit.
 
-### Next task
+### Next task (recommended 0005)
 
-- R1 claim ingestion path and/or policy/decision snapshot scaffolding (still no LLM extraction or RAG), or source blob storage + PDF text parse when ready — prefer the next Blueprint Week 1–2 temporal evidence vertical slice without expanding UI.
+- Dependency graph + change-impact analysis / impact inbox backend, **or** source blob storage + PDF text parse — still no LLM/RAG/frontend unless scoped.
 
 ## Known blockers
 
-- Host-side `psycopg` binary may be blocked by Windows Application Control; prefer container Alembic/pytest for DB work.
+- Host `psycopg` may be blocked by Windows Application Control; use container Alembic/pytest.
 - Public README URLs remain placeholders.
 
 ## Known technical risks
 
-- Host Postgres ports remapped to `127.0.0.1:15432` (DEC-0004).
-- Compose API `DATABASE_URL` must stay on hostname `db` (DEC-0007).
-- `transaction_timestamp()` is transaction start, not commit time.
-- Six-week scope / 10 Jan 2027 kill criterion.
-- Do not fabricate benchmark percentages.
+- Host DB port `15432`; Compose API URL must use `db` (DEC-0004/0007).
+- `transaction_timestamp()` ≠ commit time.
+- Only `bank_change_v1` is replay-supported.
+- Six-week / 10 Jan 2027 kill criterion.
 
 ## Latest validation results
 
 | Check | Result |
 |---|---|
-| Alembic (dev DB) | `20261220_0002 (head)` |
-| Tables | `source_documents`, `source_versions`, `claim_assertions`, `claim_assertion_events` |
-| `btree_gist` | Installed |
-| Triggers | immutable versions/events; controlled assertion recorded close |
-| Isolated downgrade/upgrade on `afterfact_test` | `0002→0001→0002` verified |
-| Container pytest | **28 passed** |
-| Host pytest (`test_health`) | **6 passed** |
-| `ruff check` / `ruff format --check` | Passed |
-| `/health/live` / `/health/ready` | 200 / ready |
+| Task 0003 commit | `06811a1` |
+| Alembic | `20261220_0003 (head)` |
+| Container pytest | **41 passed** |
+| Health | live/ready OK |
+| Ruff | clean (run at completion) |
 
 ## Latest Git commit
 
-- Verify with `git log -1` (task 0003 changes may be uncommitted until requested).
+- `06811a1` — feat: add bitemporal evidence and source registry  
+- Task 0004 working tree may still be uncommitted.

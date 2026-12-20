@@ -34,6 +34,7 @@ Central navigation for project specifications, status, decisions and work histor
 |---|---|---|
 | Development setup | Windows 11 PowerShell local run instructions | [development-setup.md](development-setup.md) |
 | Temporal data model | Source registry + bitemporal claim semantics | [TEMPORAL_DATA_MODEL.md](TEMPORAL_DATA_MODEL.md) |
+| Decision snapshot model | Policies, snapshots, reconstruction, replay | [DECISION_SNAPSHOT_MODEL.md](DECISION_SNAPSHOT_MODEL.md) |
 
 ## Planned documentation (not yet created)
 

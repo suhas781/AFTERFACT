@@ -134,3 +134,144 @@ class ClaimAssertionEvent(Base):
     event_payload: Mapped[dict[str, Any]] = mapped_column(
         JSONB, nullable=False, server_default=text("'{}'::jsonb")
     )
+
+
+class PolicyDocument(Base):
+    __tablename__ = "policy_documents"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    policy_key: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    title: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+
+    versions: Mapped[list[PolicyVersion]] = relationship(back_populates="policy_document")
+
+
+class PolicyVersion(Base):
+    __tablename__ = "policy_versions"
+    __table_args__ = (
+        UniqueConstraint(
+            "policy_document_id",
+            "version_number",
+            name="policy_versions_document_version_unique",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    policy_document_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("policy_documents.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    version_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    content_sha256: Mapped[str] = mapped_column(Text, nullable=False)
+    policy_content: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    effective_during: Mapped[Any] = mapped_column(TSTZRANGE, nullable=False)
+    recorded_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+
+    policy_document: Mapped[PolicyDocument] = relationship(back_populates="versions")
+
+
+class DecisionRecord(Base):
+    __tablename__ = "decision_records"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    decision_key: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    subject_key: Mapped[str] = mapped_column(Text, nullable=False, index=True)
+    decision_type: Mapped[str] = mapped_column(Text, nullable=False)
+    outcome: Mapped[str] = mapped_column(Text, nullable=False)
+    valid_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    known_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    policy_version_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("policy_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    decision_engine_version: Mapped[str] = mapped_column(Text, nullable=False)
+    decided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    recorded_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+
+    snapshot: Mapped[DecisionSnapshot | None] = relationship(back_populates="decision_record")
+    evidence_links: Mapped[list[DecisionEvidence]] = relationship(back_populates="decision_record")
+
+
+class DecisionSnapshot(Base):
+    __tablename__ = "decision_snapshots"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    decision_record_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("decision_records.id", ondelete="RESTRICT"),
+        nullable=False,
+        unique=True,
+    )
+    snapshot_schema_version: Mapped[str] = mapped_column(Text, nullable=False)
+    snapshot_content: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    snapshot_sha256: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+
+    decision_record: Mapped[DecisionRecord] = relationship(back_populates="snapshot")
+
+
+class DecisionEvidence(Base):
+    __tablename__ = "decision_evidence"
+    __table_args__ = (
+        UniqueConstraint(
+            "decision_record_id",
+            "assertion_id",
+            "evidence_role",
+            name="decision_evidence_unique_link",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    decision_record_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("decision_records.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    assertion_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("claim_assertions.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    source_version_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("source_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    evidence_role: Mapped[str] = mapped_column(Text, nullable=False)
+    evidence_order: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+
+    decision_record: Mapped[DecisionRecord] = relationship(back_populates="evidence_links")

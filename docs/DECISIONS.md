@@ -253,3 +253,38 @@ Container networking must always use Docker DNS hostname `db`.
 
 - Host-side tools must set their own `DATABASE_URL`/`AFTERFACT_TEST_DATABASE_URL` when needed.
 - `.env` may still list a Compose-oriented URL for documentation; the Compose `environment` block is authoritative for the API container.
+
+---
+
+## DEC-0008 — Immutable decision snapshots with server-side outcomes
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0008 |
+| Date | 2026-12-20 |
+
+### Context
+
+Task 0004 requires versioned policies and reconstructible decisions without LLM evaluation or mutable “current status” as truth.
+
+### Decision
+
+- Add `policy_documents` / immutable `policy_versions` and `decision_records` / `decision_snapshots` / `decision_evidence` in Alembic `20261220_0003`.
+- Compute outcomes only in `create_decision` via `bank_change_v1` / `require_independent_bank_change_verification`.
+- Store a canonical-JSON SHA-256 snapshot sufficient for reconstruction and deterministic replay.
+- Block UPDATE/DELETE on policy versions, decision records, snapshots, and evidence links.
+
+### Reasoning
+
+Interview-ready proof packages need pinned evidence and policy hashes. Server-side outcomes prevent clients from forging PASS results.
+
+### Alternatives considered
+
+1. Mutable decision status column — rejected.
+2. Client-supplied outcome — rejected.
+3. LLM rule evaluation — out of scope / disallowed.
+
+### Consequences
+
+- Replay supports only registered engine versions; others return `unsupported_replay`.
+- Later claims/policies cannot rewrite stored snapshots.
