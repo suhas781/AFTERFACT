@@ -360,8 +360,15 @@ def review_candidate(
     assertion_id: UUID | None = None
     try:
         if payload.decision == ReviewDecision.ACCEPT:
-            # New assertion series; do not auto-supersede existing claims.
             locator = dict(candidate.source_locator)
+            # LLM candidates must carry server-verified evidence; never promote otherwise.
+            if candidate.extraction_method == "llm_structured_supplier_v1":
+                if locator.get("evidence_verified") is not True:
+                    raise IngestionConflictError(
+                        "unverified_llm_evidence",
+                        "LLM candidate lacks verified evidence and cannot be accepted",
+                    )
+            # New assertion series; do not auto-supersede existing claims.
             assertion = create_initial_assertion(
                 session,
                 AssertionCreate(

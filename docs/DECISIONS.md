@@ -357,3 +357,42 @@ Opaque keys prevent path traversal and filename leakage. Human gating keeps extr
 
 - Orphan blobs are possible on crash between rename and commit (documented; no outbox).
 - Manual `POST .../versions` remains available without blob storage.
+
+---
+
+## DEC-0011 — One OpenAI structured extraction with server-side spans
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0011 |
+| Date | 2026-12-20 |
+
+### Context
+
+Task 0007 requires a single LLM extraction step comparable to the rule-based supplier extractor, with mandatory evidence validation and no agent framework.
+
+### Decision
+
+- Use the official OpenAI Python SDK with `json_object` response format; model via `OPENAI_MODEL` (default `gpt-4o-mini`).
+- Persist runs in `llm_extraction_runs`; widen `extraction_method` to include `llm_structured_supplier_v1`.
+- Compute character offsets on the server by exact quote match against Task 0006 page text; never trust LLM offsets.
+- Create candidates only for span-verified extracted fields; human review remains required.
+
+### Reasoning
+
+Blueprint mandates one hosted provider and forbids tool-using agents. Server-side spans enforce “LLM proposes, code verifies.”
+
+### Alternatives considered
+
+1. Multi-provider router / LangChain / LangGraph — rejected.
+2. Trust model-supplied offsets — rejected.
+3. Auto-promote LLM candidates to assertions — rejected.
+
+### Consequences
+
+- Live evaluation is optional and reported as NOT_RUN without credentials.
+- Re-runs use unique `extractor_version` suffixes to satisfy the source_extractions uniqueness constraint.
+
+### Field naming (not a rename)
+
+Extraction field key `independent_verification` (PDF label / LLM schema / eval fixtures) maps intentionally to claim predicate `bank_reference_independent_verification`, matching Task 0006 `PREDICATE_MAP`. Historical candidates and assertions keep the long predicate; do not rewrite migrations or stored rows.

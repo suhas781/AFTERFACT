@@ -34,6 +34,16 @@ class Settings(BaseSettings):
     max_upload_bytes: int = Field(default=15 * 1024 * 1024, alias="MAX_UPLOAD_BYTES")
     max_pdf_pages: int = Field(default=100, alias="MAX_PDF_PAGES")
 
+    openai_api_key: str | None = Field(default=None, alias="OPENAI_API_KEY")
+    openai_model: str = Field(default="gpt-4o-mini", alias="OPENAI_MODEL")
+    llm_provider_mode: str = Field(default="openai", alias="LLM_PROVIDER_MODE")
+    llm_input_cost_per_1m_usd: float | None = Field(default=None, alias="LLM_INPUT_COST_PER_1M_USD")
+    llm_output_cost_per_1m_usd: float | None = Field(
+        default=None, alias="LLM_OUTPUT_COST_PER_1M_USD"
+    )
+    llm_max_input_chars: int = Field(default=200_000, alias="LLM_MAX_INPUT_CHARS")
+    llm_timeout_seconds: float = Field(default=60.0, alias="LLM_TIMEOUT_SECONDS")
+
     @field_validator("app_port")
     @classmethod
     def validate_port(cls, value: int) -> int:

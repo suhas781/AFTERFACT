@@ -15,6 +15,8 @@ COPY pyproject.toml AFTERFACT_README_v1.1.md ./
 COPY apps/api ./apps/api
 COPY migrations ./migrations
 COPY alembic.ini ./alembic.ini
+COPY benchmark ./benchmark
+COPY scripts ./scripts
 
 RUN pip install --upgrade pip \
     && pip install ".[dev]"
