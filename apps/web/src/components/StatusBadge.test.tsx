@@ -15,9 +15,9 @@ describe('StatusBadge', () => {
     expect(classificationTone('informational')).toBe('teal')
   })
 
-  it('maps outcome tones', () => {
-    expect(outcomeTone('approved')).toBe('green')
-    expect(outcomeTone('needs_review')).toBe('amber')
-    expect(outcomeTone('blocked')).toBe('red')
+  it('maps OpenAPI outcome tones', () => {
+    expect(outcomeTone('PASS')).toBe('green')
+    expect(outcomeTone('REVIEW_REQUIRED')).toBe('amber')
+    expect(outcomeTone('FAIL')).toBe('red')
   })
 })

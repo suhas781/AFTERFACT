@@ -2,8 +2,8 @@
 
 Central navigation for project specifications, status, decisions and work history.
 
-**Last updated:** 2026-12-20 22:00 IST (Asia/Kolkata)  
-*(frontend architecture docs added in task 0008)*
+**Last updated:** 2026-12-20 22:20 IST (Asia/Kolkata)  
+*(UI live verification docs added in task 0009)*
 
 ## Primary specifications
 
@@ -41,7 +41,8 @@ Central navigation for project specifications, status, decisions and work histor
 | LLM extraction | Structured OpenAI extract, span verification, metrics | [LLM_EXTRACTION.md](LLM_EXTRACTION.md) |
 | Extraction evaluation | Rule vs LLM methodology and dataset | [EXTRACTION_EVALUATION.md](EXTRACTION_EVALUATION.md) |
 | Frontend architecture | React three-screen app structure | [FRONTEND_ARCHITECTURE.md](FRONTEND_ARCHITECTURE.md) |
-| UI API mapping | Screen ↔ endpoint contracts | [UI_API_MAPPING.md](UI_API_MAPPING.md) |
+| UI API mapping | Screen ↔ endpoint contracts (OpenAPI-audited) | [UI_API_MAPPING.md](UI_API_MAPPING.md) |
+| UI live verification | Seeded workflow + screenshot evidence | [UI_LIVE_VERIFICATION.md](UI_LIVE_VERIFICATION.md) |
 
 ## Planned documentation (not yet created)
 

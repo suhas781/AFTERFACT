@@ -16,7 +16,7 @@ import type {
 } from '../api/types'
 import { EmptyState, ErrorState, LoadingState } from '../components/StatePanel'
 import { StatusBadge, outcomeTone } from '../components/StatusBadge'
-import { formatUtc } from '../lib/time'
+import { TEMPORAL_LABELS, formatUtc } from '../lib/time'
 
 export function DecisionInspectorPage() {
   const { decisionId } = useParams()
@@ -173,19 +173,27 @@ export function DecisionInspectorPage() {
                     <dd className="font-mono text-xs">{decision.policy_version_id}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase text-[color:var(--af-muted)]">Valid at</dt>
+                    <dt className="text-xs uppercase text-[color:var(--af-muted)]">
+                      {TEMPORAL_LABELS.valid}
+                    </dt>
                     <dd className="font-mono text-xs">{formatUtc(decision.valid_at)}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase text-[color:var(--af-muted)]">Known at</dt>
+                    <dt className="text-xs uppercase text-[color:var(--af-muted)]">
+                      {TEMPORAL_LABELS.known}
+                    </dt>
                     <dd className="font-mono text-xs">{formatUtc(decision.known_at)}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase text-[color:var(--af-muted)]">Decided at</dt>
+                    <dt className="text-xs uppercase text-[color:var(--af-muted)]">
+                      {TEMPORAL_LABELS.decision}
+                    </dt>
                     <dd className="font-mono text-xs">{formatUtc(decision.decided_at)}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase text-[color:var(--af-muted)]">Recorded at</dt>
+                    <dt className="text-xs uppercase text-[color:var(--af-muted)]">
+                      {TEMPORAL_LABELS.recorded}
+                    </dt>
                     <dd className="font-mono text-xs">{formatUtc(decision.recorded_at)}</dd>
                   </div>
                   <div className="sm:col-span-2">

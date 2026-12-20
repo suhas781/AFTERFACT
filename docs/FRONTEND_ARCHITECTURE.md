@@ -24,10 +24,14 @@
 
 No authentication, multi-tenancy, RAG UI, chatbot, or extra primary screens.
 
+## Application shell
+
+Sidebar navigation (desktop) with clearly active route; stacked nav on small screens. Page headers and compact panels are consistent across the three screens. Timestamps are labelled with explicit temporal dimension names and **UTC**.
+
 ## Component hierarchy
 
 ```
-AppShell
+AppShell (sidebar)
   ├── EvidenceTimelinePage
   ├── DecisionInspectorPage
   └── ImpactInboxPage
@@ -35,6 +39,9 @@ AppShell
 Shared: StatusBadge, StatePanel (loading/empty/error), ConfirmDialog
 API: api/client.ts, api/endpoints.ts, api/types.ts
 ```
+
+Contract map (OpenAPI-audited): [UI_API_MAPPING.md](UI_API_MAPPING.md)  
+Live verification: [UI_LIVE_VERIFICATION.md](UI_LIVE_VERIFICATION.md)
 
 ## Visual system
 

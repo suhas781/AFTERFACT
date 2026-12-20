@@ -6,7 +6,7 @@ import { fetchTimeline } from '../api/endpoints'
 import type { TimelineEvent } from '../api/types'
 import { EmptyState, ErrorState, LoadingState } from '../components/StatePanel'
 import { StatusBadge } from '../components/StatusBadge'
-import { formatInterval, formatUtc } from '../lib/time'
+import { TEMPORAL_LABELS, formatInterval, formatUtc } from '../lib/time'
 
 function eventTone(type: string): 'teal' | 'amber' | 'red' | 'green' | 'muted' {
   if (type.includes('impact') || type.includes('correction')) return 'amber'
@@ -149,13 +149,13 @@ export function EvidenceTimelinePage() {
                 <dl className="mt-3 grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-4">
                   <div>
                     <dt className="uppercase tracking-wide text-[color:var(--af-muted)]">
-                      Recorded time
+                      {TEMPORAL_LABELS.recorded}
                     </dt>
                     <dd className="mt-0.5 font-mono">{formatUtc(item.recorded_at)}</dd>
                   </div>
                   <div>
                     <dt className="uppercase tracking-wide text-[color:var(--af-muted)]">
-                      Valid time
+                      {TEMPORAL_LABELS.valid}
                     </dt>
                     <dd className="mt-0.5 font-mono">
                       {formatInterval(item.valid_from, item.valid_to)}
@@ -163,13 +163,13 @@ export function EvidenceTimelinePage() {
                   </div>
                   <div>
                     <dt className="uppercase tracking-wide text-[color:var(--af-muted)]">
-                      Decision time
+                      {TEMPORAL_LABELS.decision}
                     </dt>
                     <dd className="mt-0.5 font-mono">{formatUtc(item.decision_at)}</dd>
                   </div>
                   <div>
                     <dt className="uppercase tracking-wide text-[color:var(--af-muted)]">
-                      Received time
+                      {TEMPORAL_LABELS.received}
                     </dt>
                     <dd className="mt-0.5 font-mono">{formatUtc(item.received_at)}</dd>
                   </div>

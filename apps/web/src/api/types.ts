@@ -1,10 +1,11 @@
 /** Typed contracts mirroring FastAPI response models used by the UI. */
 
+/** Mirrors OpenAPI DecisionOutcome enum. */
 export type DecisionOutcome =
-  | 'approved'
-  | 'rejected'
-  | 'needs_review'
-  | 'blocked'
+  | 'PASS'
+  | 'FAIL'
+  | 'INSUFFICIENT_EVIDENCE'
+  | 'REVIEW_REQUIRED'
   | string
 
 export interface TimelineEvent {

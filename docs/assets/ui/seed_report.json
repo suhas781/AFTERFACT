@@ -1,0 +1,10 @@
+﻿{
+  "label": "SYNTHETIC UI DEMO SEED — not production customer data",
+  "subject_key": "supplier:ui-demo",
+  "decision_id": "72c1f84e-39fe-4be6-a69c-0ef8bdc4e91d",
+  "decision_key": "UI-DEMO-974c52d1",
+  "decision_outcome": "REVIEW_REQUIRED",
+  "impact_case_ids": ["91c06575-7d4b-4bc7-b646-8dcd6ceb9bda"],
+  "timeline_total_for_subject": 21,
+  "impact_cases_listed": 1
+}

@@ -35,8 +35,9 @@ export function classificationTone(classification: string): Tone {
 }
 
 export function outcomeTone(outcome: string): Tone {
-  if (outcome === 'approved') return 'green'
-  if (outcome === 'needs_review') return 'amber'
-  if (outcome === 'rejected' || outcome === 'blocked') return 'red'
+  // OpenAPI DecisionOutcome: PASS | FAIL | INSUFFICIENT_EVIDENCE | REVIEW_REQUIRED
+  if (outcome === 'PASS') return 'green'
+  if (outcome === 'REVIEW_REQUIRED' || outcome === 'INSUFFICIENT_EVIDENCE') return 'amber'
+  if (outcome === 'FAIL') return 'red'
   return 'teal'
 }
