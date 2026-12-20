@@ -1,6 +1,6 @@
 # AFTERFACT — project state
 
-**Last updated:** 2026-12-20 21:45 IST (Asia/Kolkata)
+**Last updated:** 2026-12-20 20:55 IST (Asia/Kolkata)
 
 ## Identity
 
@@ -15,9 +15,9 @@
 
 | Field | Value |
 |---|---|
-| Phase | R2 — dependency-aware change impact engine (backend) complete |
-| Current release gate | R2 (impact analysis) |
-| Overall completion | Temporal evidence + policies/decisions + typed impact analysis; no LLM/RAG/frontend |
+| Phase | R2 — source ingestion + rule-based extraction complete |
+| Current release gate | R2 |
+| Overall completion | Temporal evidence, policies/decisions, impact analysis, PDF ingest/rule candidates; no LLM/RAG/frontend |
 
 ## Progress
 
@@ -27,15 +27,16 @@
 - 0002 foundation
 - 0003 bitemporal evidence + source registry (**commit `06811a1`**)
 - 0004 policy versioning + decision snapshots (**commit `9156e24`**)
-- 0005 dependency-aware change impact engine (verified; commit pending unless requested)
+- 0005 dependency-aware change impact (**commit `3af79d1`**)
+- 0006 source ingestion + rule-based extraction (final verification: 69 passed; commit this session)
 
 ### Current task
 
-- None — worklog 0005 complete pending optional commit.
+- None — worklog 0006 complete.
 
-### Next task (recommended 0006)
+### Next task (recommended 0007)
 
-- Source blob storage + PDF text extraction, **or** impact-case inbox / review API polish — still no LLM/RAG/frontend unless scoped.
+- LLM structured extraction step + validation against rule-based candidates, **or** three-screen UI shell — still no RAG/benchmark unless scoped.
 
 ## Known blockers
 
@@ -45,22 +46,25 @@
 ## Known technical risks
 
 - Host DB port `15432`; Compose API URL must use `db` (DEC-0004/0007).
+- Blob/DB crash window may leave orphan files under `/data/sources`.
 - `transaction_timestamp()` ≠ commit time.
 - Only `bank_change_v1` is replay-supported.
-- Impact engine supports only documented evidence/policy paths (not general graph reasoning).
 - Six-week / 10 Jan 2027 kill criterion.
 
 ## Latest validation results
 
 | Check | Result |
 |---|---|
-| Task 0004 commit | `9156e24` |
-| Alembic | `20261220_0004 (head)` |
-| Container pytest | **56 passed** |
-| Impact analysis elapsed_ms (sample correction) | **~31 ms** |
-| Ruff | clean |
+| Task 0005 commit | `3af79d1` |
+| Alembic | `20261220_0005 (head)` |
+| Container pytest | **69 passed** |
+| Ruff check | clean |
+| Ruff format (Task 0006 paths) | clean |
+| Health live/ready | OK |
+| PDF library | PyMuPDF `1.25.5` |
+| Max upload | 15 MiB / 100 pages |
 
 ## Latest Git commit
 
-- `9156e24` — feat: add versioned policies and immutable decision snapshots  
-- Task 0005 working tree may still be uncommitted.
+- `3af79d1` — feat: add dependency-aware change impact analysis  
+- Task 0006 commit hash recorded in worklog after this verification commit.

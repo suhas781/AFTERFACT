@@ -114,6 +114,10 @@ def db_session(db_engine: Engine) -> Generator[Session, None, None]:
                 text(
                     """
                     TRUNCATE TABLE
+                        extraction_candidate_reviews,
+                        extraction_candidates,
+                        source_extraction_pages,
+                        source_extractions,
                         impact_case_events,
                         impact_cases,
                         decision_evidence,
@@ -132,7 +136,22 @@ def db_session(db_engine: Engine) -> Generator[Session, None, None]:
 
 
 @pytest.fixture
-def api_client(db_session: Session) -> Generator[TestClient, None, None]:
+def source_storage_root(tmp_path_factory: pytest.TempPathFactory) -> Generator[str, None, None]:
+    root = tmp_path_factory.mktemp("source_blobs")
+    previous = os.environ.get("SOURCE_STORAGE_ROOT")
+    os.environ["SOURCE_STORAGE_ROOT"] = str(root)
+    get_settings.cache_clear()
+    yield str(root)
+    if previous is None:
+        os.environ.pop("SOURCE_STORAGE_ROOT", None)
+    else:
+        os.environ["SOURCE_STORAGE_ROOT"] = previous
+    get_settings.cache_clear()
+
+
+@pytest.fixture
+def api_client(db_session: Session, source_storage_root: str) -> Generator[TestClient, None, None]:
+    _ = source_storage_root
     app = create_app()
 
     def _override_db() -> Generator[Session, None, None]:

@@ -2,7 +2,7 @@
 
 Instructions for running the R1 foundation stack on Windows 11 with PowerShell.
 
-**Last updated:** 2026-12-20 20:05 IST (Asia/Kolkata)
+**Last updated:** 2026-12-20 22:15 IST (Asia/Kolkata)
 
 ## Prerequisites
 
@@ -57,7 +57,14 @@ Published ports (loopback only):
 
 Host port **15432** is used because `5432`/`5433` were already occupied on the development machine. Inside Compose, services still connect to `db:5432`.
 
-Persistent volume mount target: `/var/lib/postgresql` (named volume `afterfact_pgdata`).
+Persistent volumes:
+
+| Volume | Mount | Purpose |
+|---|---|---|
+| `afterfact_pgdata` | `/var/lib/postgresql` | PostgreSQL data |
+| `afterfact_source_data` | `/data/sources` | Opaque PDF blobs (`SOURCE_STORAGE_ROOT`) |
+
+Upload PDFs via `POST /api/v1/sources/{source_id}/upload` (multipart). Do not expose host paths in clients.
 
 ## 5. Health checks
 
@@ -80,7 +87,7 @@ docker compose exec api alembic upgrade head
 docker compose exec api alembic current
 ```
 
-Expected current revision: `20261220_0002 (head)` (after task 0003 temporal schema).
+Expected current revision: `20261220_0005 (head)` (after task 0006 ingestion schema).
 
 ### Integration tests (isolated database)
 

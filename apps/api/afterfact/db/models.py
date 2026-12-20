@@ -341,3 +341,133 @@ class ImpactCaseEvent(Base):
     )
 
     impact_case: Mapped[ImpactCase] = relationship(back_populates="events")
+
+
+class SourceExtraction(Base):
+    __tablename__ = "source_extractions"
+    __table_args__ = (
+        UniqueConstraint(
+            "source_version_id",
+            "extractor_name",
+            "extractor_version",
+            name="source_extractions_version_extractor_unique",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    source_version_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("source_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    extractor_name: Mapped[str] = mapped_column(Text, nullable=False)
+    extractor_version: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str] = mapped_column(Text, nullable=False)
+    page_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    total_character_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    extracted_text_sha256: Mapped[str | None] = mapped_column(Text, nullable=True)
+    error_code: Mapped[str | None] = mapped_column(Text, nullable=True)
+    metadata_: Mapped[dict[str, Any]] = mapped_column(
+        "metadata", JSONB, nullable=False, server_default=text("'{}'::jsonb")
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+
+    pages: Mapped[list[SourceExtractionPage]] = relationship(back_populates="extraction")
+    candidates: Mapped[list[ExtractionCandidate]] = relationship(back_populates="extraction")
+
+
+class SourceExtractionPage(Base):
+    __tablename__ = "source_extraction_pages"
+    __table_args__ = (
+        UniqueConstraint(
+            "extraction_id",
+            "page_number",
+            name="source_extraction_pages_extraction_page_unique",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    extraction_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("source_extractions.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    page_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    page_text: Mapped[str] = mapped_column(Text, nullable=False)
+    character_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    page_sha256: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+
+    extraction: Mapped[SourceExtraction] = relationship(back_populates="pages")
+
+
+class ExtractionCandidate(Base):
+    __tablename__ = "extraction_candidates"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    extraction_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("source_extractions.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    subject_key: Mapped[str] = mapped_column(Text, nullable=False)
+    predicate: Mapped[str] = mapped_column(Text, nullable=False)
+    object_value: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    valid_during: Mapped[Any] = mapped_column(TSTZRANGE, nullable=False)
+    source_locator: Mapped[dict[str, Any]] = mapped_column(
+        JSONB, nullable=False, server_default=text("'{}'::jsonb")
+    )
+    extraction_method: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+
+    extraction: Mapped[SourceExtraction] = relationship(back_populates="candidates")
+    review: Mapped[ExtractionCandidateReview | None] = relationship(
+        back_populates="candidate", uselist=False
+    )
+
+
+class ExtractionCandidateReview(Base):
+    __tablename__ = "extraction_candidate_reviews"
+    __table_args__ = (
+        UniqueConstraint("candidate_id", name="extraction_candidate_reviews_one_final"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    candidate_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("extraction_candidates.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    decision: Mapped[str] = mapped_column(Text, nullable=False)
+    reviewer_reference: Mapped[str | None] = mapped_column(Text, nullable=True)
+    assertion_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("claim_assertions.id", ondelete="RESTRICT"),
+        nullable=True,
+    )
+    event_payload: Mapped[dict[str, Any]] = mapped_column(
+        JSONB, nullable=False, server_default=text("'{}'::jsonb")
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.timezone("utc", func.now())
+    )
+
+    candidate: Mapped[ExtractionCandidate] = relationship(back_populates="review")

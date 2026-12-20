@@ -30,11 +30,23 @@ class Settings(BaseSettings):
         alias="DATABASE_URL",
     )
 
+    source_storage_root: str = Field(default="/data/sources", alias="SOURCE_STORAGE_ROOT")
+    max_upload_bytes: int = Field(default=15 * 1024 * 1024, alias="MAX_UPLOAD_BYTES")
+    max_pdf_pages: int = Field(default=100, alias="MAX_PDF_PAGES")
+
     @field_validator("app_port")
     @classmethod
     def validate_port(cls, value: int) -> int:
         if not 1 <= value <= 65535:
             msg = "APP_PORT must be between 1 and 65535"
+            raise ValueError(msg)
+        return value
+
+    @field_validator("max_upload_bytes")
+    @classmethod
+    def validate_max_upload(cls, value: int) -> int:
+        if value < 1:
+            msg = "MAX_UPLOAD_BYTES must be positive"
             raise ValueError(msg)
         return value
 

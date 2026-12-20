@@ -2,8 +2,8 @@
 
 Central navigation for project specifications, status, decisions and work history.
 
-**Last updated:** 2026-12-20 21:30 IST (Asia/Kolkata)  
-*(dependency / impact analysis docs added in task 0005)*
+**Last updated:** 2026-12-20 22:15 IST (Asia/Kolkata)  
+*(source ingestion docs added in task 0006)*
 
 ## Primary specifications
 
@@ -37,6 +37,7 @@ Central navigation for project specifications, status, decisions and work histor
 | Decision snapshot model | Policies, snapshots, reconstruction, replay | [DECISION_SNAPSHOT_MODEL.md](DECISION_SNAPSHOT_MODEL.md) |
 | Dependency model | Typed edges from FKs / evidence (R2 impact) | [DEPENDENCY_MODEL.md](DEPENDENCY_MODEL.md) |
 | Impact analysis | Triggers, classifications, case lifecycle, APIs | [IMPACT_ANALYSIS.md](IMPACT_ANALYSIS.md) |
+| Source ingestion | PDF upload, LocalBlobStore, rule candidates, review | [SOURCE_INGESTION.md](SOURCE_INGESTION.md) |
 
 ## Planned documentation (not yet created)
 

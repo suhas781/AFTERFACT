@@ -36,8 +36,13 @@ services:
       # Always use Docker DNS hostname `db`. Do not interpolate host DATABASE_URL
       # (a host-local 127.0.0.1 URL would break connectivity inside the API container).
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-afterfact}:${POSTGRES_PASSWORD:-replace_with_local_password}@db:5432/${POSTGRES_DB:-afterfact}
+      SOURCE_STORAGE_ROOT: /data/sources
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-15728640}
+      MAX_PDF_PAGES: ${MAX_PDF_PAGES:-100}
     ports:
       - "127.0.0.1:8000:8000"
+    volumes:
+      - afterfact_source_data:/data/sources
     depends_on:
       db:
         condition: service_healthy
@@ -56,3 +61,5 @@ services:
 volumes:
   afterfact_pgdata:
     name: afterfact_pgdata
+  afterfact_source_data:
+    name: afterfact_source_data

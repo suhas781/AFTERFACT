@@ -323,3 +323,37 @@ FK-backed edges remain the single source of truth. Impact cases are review artef
 - Only supported paths are evidence and policy links documented in `DEPENDENCY_MODEL.md`.
 - `unaffected` results are counted but not persisted.
 - Conflict triggers suggest review; they do not auto-invalidate.
+
+---
+
+## DEC-0010 — Local opaque blob store and human-gated rule extraction
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0010 |
+| Date | 2026-12-20 |
+
+### Context
+
+Task 0006 requires durable PDF ingestion and a deterministic extraction baseline without cloud storage, OCR, or LLM promotion into the claim ledger.
+
+### Decision
+
+- Store bytes under `SOURCE_STORAGE_ROOT` via `LocalBlobStore` with opaque hex keys; Compose volume `afterfact_source_data` → `/data/sources`.
+- Upload assigns the next source version number; duplicate `content_sha256` on the same source is idempotent.
+- Persist page-level extractions and rule-based `extraction_candidates`; promote only via explicit human accept using `create_initial_assertion` (new series, no auto-supersede).
+
+### Reasoning
+
+Opaque keys prevent path traversal and filename leakage. Human gating keeps extraction candidates non-authoritative until reviewed.
+
+### Alternatives considered
+
+1. Cloud object storage / provider abstraction — out of scope.
+2. Auto-insert LLM/rule output into `claim_assertions` — rejected.
+3. OCR for scanned PDFs — out of scope.
+
+### Consequences
+
+- Orphan blobs are possible on crash between rename and commit (documented; no outbox).
+- Manual `POST .../versions` remains available without blob storage.

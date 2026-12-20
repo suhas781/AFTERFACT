@@ -65,7 +65,8 @@ tmp/
 temp/
 .python-version
 
-# Local storage / uploads (if added later)
-storage/
+# Local blob data roots (not the Python package apps/api/afterfact/storage/)
+/data/sources/
+/var/afterfact-sources/
 uploads/
 *.sqlite3
