@@ -24,7 +24,7 @@
 ### Completed tasks
 
 - 0001–0007 as previously recorded (`cbae950` / docs `8ff3af3` for 0007)
-- 0008 three-screen React application (`apps/web/`; timeline API; Vitest 8 passed; backend 85 passed)
+- 0008 three-screen React application (**commit `5c2da21`**; `apps/web/`; timeline API; Vitest 8; backend 85)
 
 ### Current task
 
@@ -61,4 +61,4 @@
 
 ## Latest Git commit
 
-- Filled after Task 0008 commit.
+- `5c2da21` — feat: add three-screen React investigation UI

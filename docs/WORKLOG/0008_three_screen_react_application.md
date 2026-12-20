@@ -87,6 +87,8 @@ A dark-mode enterprise investigation workspace that loads real backend data, dis
 
 Three-screen AFTERFACT web app integrated with real backend contracts; read-only timeline API; documentation complete.
 
+**Commit:** `5c2da21` (`5c2da21b2f0e54960740b1b5d3595fae61752263`)
+
 ## 14. Final status
 
 COMPLETE
