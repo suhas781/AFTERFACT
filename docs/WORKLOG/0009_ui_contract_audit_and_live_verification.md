@@ -52,7 +52,7 @@ Documented in `docs/UI_LIVE_VERIFICATION.md` (no public assertion create API; ID
 
 ## 9. Final status
 
-COMPLETE
+COMPLETE — commit `5b2ebfc`
 
 ## 10. Next recommended task
 

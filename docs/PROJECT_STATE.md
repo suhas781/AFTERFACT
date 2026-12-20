@@ -51,4 +51,4 @@
 
 ## Latest Git commit
 
-- Filled after Task 0009 commit.
+- `5b2ebfc` — feat: harden UI contracts and verify live investigation workflows (Task 0009)
