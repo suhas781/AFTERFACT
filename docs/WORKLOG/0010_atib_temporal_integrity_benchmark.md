@@ -93,7 +93,7 @@ ATIB-100 framework complete: independent GT, three baselines behind one contract
 
 ## 14. Final status
 
-COMPLETE
+COMPLETE — commit `f2ecaf3`
 
 ## 15. Next recommended task
 

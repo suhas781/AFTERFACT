@@ -24,11 +24,11 @@
 ### Completed tasks
 
 - 0001–0009 as previously recorded
-- **0010** — ATIB-100 temporal integrity benchmark (pending commit hash)
+- **0010** — ATIB-100 temporal integrity benchmark (`f2ecaf3`)
 
 ### Current task
 
-- None after Task 0010 commit.
+- None — worklog 0010 complete after commit.
 
 ### Next task (recommended)
 
@@ -52,4 +52,4 @@
 
 ## Latest Git commit
 
-- Filled after Task 0010 commit.
+- `f2ecaf3` — feat: add ATIB-100 temporal integrity benchmark (Task 0010)
