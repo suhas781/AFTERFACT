@@ -2,8 +2,8 @@
 
 Central navigation for project specifications, status, decisions and work history.
 
-**Last updated:** 2026-12-20 22:20 IST (Asia/Kolkata)  
-*(UI live verification docs added in task 0009)*
+**Last updated:** 2026-12-20 22:45 IST (Asia/Kolkata)  
+*(ATIB-100 docs added in task 0010)*
 
 ## Primary specifications
 
@@ -43,6 +43,9 @@ Central navigation for project specifications, status, decisions and work histor
 | Frontend architecture | React three-screen app structure | [FRONTEND_ARCHITECTURE.md](FRONTEND_ARCHITECTURE.md) |
 | UI API mapping | Screen ↔ endpoint contracts (OpenAPI-audited) | [UI_API_MAPPING.md](UI_API_MAPPING.md) |
 | UI live verification | Seeded workflow + screenshot evidence | [UI_LIVE_VERIFICATION.md](UI_LIVE_VERIFICATION.md) |
+| ATIB-100 benchmark | Temporal integrity benchmark methodology | [ATIB_BENCHMARK.md](ATIB_BENCHMARK.md) |
+| ATIB-100 dataset | Generator, seed, checksums, ground truth | [ATIB_DATASET.md](ATIB_DATASET.md) |
+| ATIB-100 results | Live scored results or NOT_RUN | [ATIB_RESULTS.md](ATIB_RESULTS.md) |
 
 ## Planned documentation (not yet created)
 
@@ -50,7 +53,6 @@ Per Blueprint §20, these technical docs are expected during implementation:
 
 - `docs/architecture.md`
 - `docs/temporal-semantics.md`
-- `docs/benchmark-methodology.md`
 - `docs/security.md`
 - `docs/demo-script.md`
 - `docs/assets/afterfact-demo.gif` (README demo capture)

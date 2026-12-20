@@ -1,0 +1,47 @@
+{
+  "approaches": {
+    "afterfact": {
+      "completed_scenarios": 3,
+      "failed_scenarios": 0,
+      "incorrect": 0,
+      "median_latency_ms": 331.950699997833,
+      "misclassification_rate_pct": 0.0,
+      "non_scoring_mock": true,
+      "p95_latency_ms": 331.950699997833,
+      "scenario_count": 3,
+      "scenario_exact_match_rate": 1.0,
+      "scoring": false,
+      "total_assessments": 15
+    },
+    "static_rag": {
+      "completed_scenarios": 3,
+      "failed_scenarios": 0,
+      "incorrect": 3,
+      "median_latency_ms": 0.10300001304131001,
+      "misclassification_rate_pct": 20.0,
+      "non_scoring_mock": true,
+      "p95_latency_ms": 0.10300001304131001,
+      "scenario_count": 3,
+      "scenario_exact_match_rate": 0.0,
+      "scoring": false,
+      "total_assessments": 15
+    },
+    "timestamp_filtered_rag": {
+      "completed_scenarios": 3,
+      "failed_scenarios": 0,
+      "incorrect": 6,
+      "median_latency_ms": 0.06679999933112413,
+      "misclassification_rate_pct": 40.0,
+      "non_scoring_mock": true,
+      "p95_latency_ms": 0.06679999933112413,
+      "scenario_count": 3,
+      "scenario_exact_match_rate": 0.0,
+      "scoring": false,
+      "total_assessments": 15
+    }
+  },
+  "failures_count": 0,
+  "mode": "mock",
+  "run_id": "6256ef49-911d-4792-b3ec-9316d11cc60c",
+  "scoring_run": false
+}

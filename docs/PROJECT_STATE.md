@@ -1,6 +1,6 @@
 # AFTERFACT — project state
 
-**Last updated:** 2026-12-20 22:20 IST (Asia/Kolkata)
+**Last updated:** 2026-12-20 22:50 IST (Asia/Kolkata)
 
 ## Identity
 
@@ -15,40 +15,41 @@
 
 | Field | Value |
 |---|---|
-| Phase | R2 — three-screen UI verified against live API |
-| Current release gate | R2 |
-| Overall completion | Backend + `apps/web` three screens with OpenAPI-audited contracts and live screenshot evidence; no RAG/ATIB-100 |
+| Phase | R3 — ATIB-100 implemented; live scored run NOT_RUN |
+| Current release gate | R3 |
+| Overall completion | ATIB-100 generator/GT/baselines/CLI shipped; public X/Y remain placeholders |
 
 ## Progress
 
 ### Completed tasks
 
-- 0001–0008 as previously recorded (`5c2da21` / docs `8d6c7bd` for 0008)
-- 0009 UI contract audit + live verification (sidebar, UTC labels, seed, screenshots)
+- 0001–0009 as previously recorded
+- **0010** — ATIB-100 temporal integrity benchmark (pending commit hash)
 
 ### Current task
 
-- None — worklog 0009 complete after commit.
+- None after Task 0010 commit.
 
-### Next task (recommended 0010)
+### Next task (recommended)
 
-- RAG baselines / Week 5 prep, **or** demo polish — still no ATIB-100 until scoped.
+- Explicit live ATIB `--mode live --full` when `OPENAI_API_KEY` + pricing env are set, **or** Week 6 release polish — do not auto-start.
 
 ## Known blockers
 
-- Host `psycopg` may be blocked by Windows Application Control; use container Alembic/pytest.
-- Live OpenAI evaluation **NOT_RUN** until `OPENAI_API_KEY` is provided.
+- Host `psycopg` / PyMuPDF may be incomplete outside Compose; use container pytest for API.
+- Live OpenAI extraction / live ATIB RAG **NOT_RUN** until key + explicit commands.
 - No public HTTP claim-assertion create API (seed uses internal helpers).
 
 ## Latest validation results
 
 | Check | Result |
 |---|---|
-| Backend pytest | **85 passed** |
-| Frontend Vitest | **8 passed** |
-| Live timeline / reconstruct / replay / impact | OK (synthetic seed) |
-| Screenshots | `docs/assets/ui/01–05_*.png` |
+| Backend pytest (Compose) | **85 passed** |
+| Benchmark pytest | **17 passed** |
+| ATIB generate/validate | 100 scenarios / 500 assessments |
+| ATIB mock `--limit 3` | Non-scoring; AFTERFACT exact-match 1.0 on sample |
+| ATIB live `--full` | **NOT_RUN** |
 
 ## Latest Git commit
 
-- `5b2ebfc` — feat: harden UI contracts and verify live investigation workflows (Task 0009)
+- Filled after Task 0010 commit.

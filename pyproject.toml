@@ -35,13 +35,13 @@ packages = ["apps/api/afterfact"]
 "apps/api" = ""
 
 [tool.pytest.ini_options]
-testpaths = ["apps/api/tests"]
-pythonpath = ["apps/api"]
+testpaths = ["apps/api/tests", "benchmark/tests"]
+pythonpath = ["apps/api", "."]
 
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-src = ["apps/api", "migrations"]
+src = ["apps/api", "migrations", "benchmark"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

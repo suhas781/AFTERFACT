@@ -1,0 +1,27 @@
+{
+  "category_counts": {
+    "conflicting_sources": 10,
+    "direct_assertion_correction": 10,
+    "future_only_policy_changes": 10,
+    "late_arriving_evidence": 10,
+    "multi_decision_impact": 10,
+    "retrospective_policy_changes": 10,
+    "supersession_retraction_expiry": 10,
+    "temporal_boundaries_incomplete": 10,
+    "unused_or_unrelated_evidence": 10,
+    "valid_time_non_overlap": 10
+  },
+  "creation_timestamp": "2026-12-20T16:57:58.697175+00:00",
+  "dataset_path": "datasets/atib_100.jsonl",
+  "dataset_version": "atib-100-v1",
+  "decision_assessment_count": 500,
+  "declaration": "ATIB-100 is a self-authored synthetic benchmark. It is not an independently validated industry benchmark and is not claimed to represent all enterprises.",
+  "generator_version": "atib-generator-1.0.0",
+  "ground_truth_path": "ground_truth/atib_100_ground_truth.jsonl",
+  "scenario_count": 100,
+  "seed": 20261220,
+  "sha256": {
+    "atib_100.jsonl": "d62f72b72f2863380e5ab1ac909d2b602c441c0be0457c4209308083d284694e",
+    "atib_100_ground_truth.jsonl": "29631f9b74e48c795ec9bc746c39c03eb8efd2d9b58b437333dc5d2eeef21b17"
+  }
+}

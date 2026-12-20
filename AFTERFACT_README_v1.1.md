@@ -30,12 +30,16 @@ docker compose up --build
 Open `http://localhost:5173` and `http://localhost:8000/docs`. Run the benchmark:
 
 ```bash
-docker compose run --rm api python -m afterfact.benchmark.run \
-  --dataset benchmark/scenarios/atib-100.json \
-  --baselines static_rag,timestamp_filtered_rag,afterfact
+uv run python -m benchmark.cli generate --count 100 --seed 20261220
+uv run python -m benchmark.cli validate
+uv run python -m benchmark.cli run --mode mock --limit 3
+# Live scored run (requires OPENAI_API_KEY + pricing env); do not invent X/Y:
+# uv run python -m benchmark.cli run --mode live --full
 ```
 
-Verify this command in a clean clone before release.
+ATIB-100 is a self-authored synthetic benchmark. Its generator, scenarios, ground truth and evaluation methodology are published so results can be reproduced and challenged. Performance metrics are **NOT_RUN** until a complete live `--full` run exists; keep X and Y as placeholders.
+
+Verify these commands in a clean clone before release.
 
 ## What it does
 

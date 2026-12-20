@@ -430,3 +430,38 @@ Blueprint lists a timeline API; aggregating server-side keeps temporal semantics
 
 - Timeline is best-effort over current tables; pagination refinements may follow.
 - Frontend never mutates decision snapshots; impact actions use existing event POST.
+
+---
+
+## DEC-0013 — ATIB-100 independent GT + dedicated benchmark DB
+
+| Field | Value |
+|---|---|
+| Decision ID | DEC-0013 |
+| Date | 2026-12-20 |
+
+### Context
+
+Task 0010 requires a reproducible comparison of static RAG, timestamp-filtered RAG, and AFTERFACT on 100 synthetic scenarios × 5 candidates without contaminating the development database or circularly labelling GT from production impact code.
+
+### Decision
+
+- Place benchmark code and artefacts under repo-root `benchmark/` with CLI `python -m benchmark.cli`.
+- Generate ground truth via `benchmark/ground_truth/reference_rules.py` with AST-enforced isolation from production impact imports.
+- Use dedicated database `afterfact_benchmark` (`BENCHMARK_DATABASE_URL`) with Alembic schema for AFTERFACT materialisation and `baseline_rag` schema + pgvector for RAG baselines only.
+- Mock runs are non-scoring; only `--mode live --full` may populate public X/Y.
+
+### Reasoning
+
+Independent GT avoids circular evaluation. Isolating pgvector and destructive reload to a benchmark DB protects the primary app database and keeps AFTERFACT’s core path vector-free.
+
+### Alternatives considered
+
+1. Label GT by calling `run_impact_analysis` — rejected (circular).
+2. Index RAG into the development DB — rejected (destructive / coupling risk).
+3. Parallel reimplementation of AFTERFACT for the benchmark — rejected (must use production impact service).
+
+### Consequences
+
+- Live RAG remains NOT_RUN until API key + pricing env + explicit `--full`.
+- Benchmark cleanup may temporarily set `session_replication_role` on the **benchmark** DB only to reload append-only rows.
