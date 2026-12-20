@@ -28,7 +28,7 @@
 - 0003 bitemporal evidence + source registry (**commit `06811a1`**)
 - 0004 policy versioning + decision snapshots (**commit `9156e24`**)
 - 0005 dependency-aware change impact (**commit `3af79d1`**)
-- 0006 source ingestion + rule-based extraction (final verification: 69 passed; commit this session)
+- 0006 source ingestion + rule-based extraction (**commit `ff51db7`**; 69 passed)
 
 ### Current task
 
@@ -66,5 +66,4 @@
 
 ## Latest Git commit
 
-- `3af79d1` — feat: add dependency-aware change impact analysis  
-- Task 0006 commit hash recorded in worklog after this verification commit.
+- `ff51db7` — feat: add PDF ingestion and deterministic extraction

@@ -109,7 +109,7 @@ COMPLETE
 | Field | Value |
 |---|---|
 | Message | `feat: add PDF ingestion and deterministic extraction` |
-| Hash | *(filled immediately after commit)* |
+| Hash | `ff51db7` (`ff51db727812979f60637a6f3515679c64c6ba78`) |
 | Parent | `3af79d1` (Task 0005) |
 
 ## 16. Next recommended task
